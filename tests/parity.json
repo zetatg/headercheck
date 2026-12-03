@@ -1,0 +1,1329 @@
+{
+ "empty": {
+  "raw": "",
+  "https": true,
+  "pairs": [],
+  "report": {
+   "score": 15,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "CSP missing",
+     "detail": "A Content-Security-Policy is the main defence against XSS: it limits where scripts can load from.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "bare_nginx": {
+  "raw": "HTTP/1.1 200 OK\nServer: nginx/1.18.0 (Ubuntu)\nContent-Type: text/html",
+  "https": true,
+  "pairs": [
+   [
+    "Server",
+    "nginx/1.18.0 (Ubuntu)"
+   ],
+   [
+    "Content-Type",
+    "text/html"
+   ]
+  ],
+  "report": {
+   "score": 10,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "CSP missing",
+     "detail": "A Content-Security-Policy is the main defence against XSS: it limits where scripts can load from.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    },
+    {
+     "id": "leak-server",
+     "header": "Server",
+     "status": "warn",
+     "points": 0,
+     "max": 0,
+     "title": "Server reveals its version (nginx/1.18.0 (Ubuntu))",
+     "detail": "Version numbers tell attackers exactly which known bugs to try. Hide it (nginx: server_tokens off; Apache: ServerTokens Prod).",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "plain_http": {
+  "raw": "HTTP/1.1 200 OK\nServer: Apache\nX-Content-Type-Options: nosniff",
+  "https": false,
+  "pairs": [
+   [
+    "Server",
+    "Apache"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ]
+  ],
+  "report": {
+   "score": 25,
+   "grade": "F",
+   "https": false,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "Not served over HTTPS",
+     "detail": "Without HTTPS, anyone on the network can read and change the page. Get a free certificate (e.g. Let's Encrypt), redirect HTTP to HTTPS, then add HSTS.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "CSP missing",
+     "detail": "A Content-Security-Policy is the main defence against XSS: it limits where scripts can load from.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "MIME sniffing disabled",
+     "detail": "Browsers won't guess file types, so an uploaded file can't be run as a script.",
+     "fix": null
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "old_php": {
+  "raw": "Server: Apache/2.4.41\nX-Powered-By: PHP/7.4.3\nX-AspNet-Version: 4.0\nSet-Cookie: PHPSESSID=8f; path=/\nX-Frame-Options: SAMEORIGIN\nX-XSS-Protection: 1; mode=block\nContent-Security-Policy: default-src * 'unsafe-inline' 'unsafe-eval'",
+  "https": true,
+  "pairs": [
+   [
+    "Server",
+    "Apache/2.4.41"
+   ],
+   [
+    "X-Powered-By",
+    "PHP/7.4.3"
+   ],
+   [
+    "X-AspNet-Version",
+    "4.0"
+   ],
+   [
+    "Set-Cookie",
+    "PHPSESSID=8f; path=/"
+   ],
+   [
+    "X-Frame-Options",
+    "SAMEORIGIN"
+   ],
+   [
+    "X-XSS-Protection",
+    "1; mode=block"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src * 'unsafe-inline' 'unsafe-eval'"
+   ]
+  ],
+  "report": {
+   "score": 10,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 25,
+     "title": "CSP present but weak",
+     "detail": "Issues: 'unsafe-inline' allows injected inline scripts; 'unsafe-eval' allows eval(); a wildcard source (*, http:, https: or data:) allows scripts from almost anywhere; object-src isn't 'none' (plugins/Flash-style embeds); no base-uri, so an injected <base> tag can redirect relative URLs.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "Clickjacking protection (SAMEORIGIN)",
+     "detail": "Other sites can't embed this page in a frame to trick clicks.",
+     "fix": null
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "1 of 1 cookie(s) missing flags",
+     "detail": "PHPSESSID: no Secure, no HttpOnly, no SameSite. Session cookies should be Secure; HttpOnly; SameSite=Lax.",
+     "fix": "name=value; Path=/; Secure; HttpOnly; SameSite=Lax"
+    },
+    {
+     "id": "leak-server",
+     "header": "Server",
+     "status": "warn",
+     "points": 0,
+     "max": 0,
+     "title": "Server reveals its version (Apache/2.4.41)",
+     "detail": "Version numbers tell attackers exactly which known bugs to try. Hide it (nginx: server_tokens off; Apache: ServerTokens Prod).",
+     "fix": null
+    },
+    {
+     "id": "leak-x-powered-by",
+     "header": "X-Powered-By",
+     "status": "warn",
+     "points": 0,
+     "max": 0,
+     "title": "X-Powered-By reveals the stack (PHP/7.4.3)",
+     "detail": "Remove this header; it only helps attackers fingerprint the site.",
+     "fix": null
+    },
+    {
+     "id": "leak-x-aspnet-version",
+     "header": "X-AspNet-Version",
+     "status": "warn",
+     "points": 0,
+     "max": 0,
+     "title": "X-AspNet-Version reveals the stack (4.0)",
+     "detail": "Remove this header; it only helps attackers fingerprint the site.",
+     "fix": null
+    },
+    {
+     "id": "xxss",
+     "header": "X-XSS-Protection",
+     "status": "info",
+     "points": 0,
+     "max": 0,
+     "title": "X-XSS-Protection is deprecated",
+     "detail": "Modern browsers removed this filter and it could cause leaks in old ones. Set it to 0 or remove it, and rely on CSP.",
+     "fix": "0"
+    }
+   ]
+  }
+ },
+ "hardened": {
+  "raw": "strict-transport-security: max-age=63072000; includeSubDomains; preload\ncontent-security-policy: default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\nx-content-type-options: nosniff\nreferrer-policy: strict-origin-when-cross-origin\npermissions-policy: camera=()\ncross-origin-opener-policy: same-origin\nset-cookie: session=abc; Path=/; Secure; HttpOnly; SameSite=Lax",
+  "https": true,
+  "pairs": [
+   [
+    "strict-transport-security",
+    "max-age=63072000; includeSubDomains; preload"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "strict-origin-when-cross-origin"
+   ],
+   [
+    "permissions-policy",
+    "camera=()"
+   ],
+   [
+    "cross-origin-opener-policy",
+    "same-origin"
+   ],
+   [
+    "set-cookie",
+    "session=abc; Path=/; Secure; HttpOnly; SameSite=Lax"
+   ]
+  ],
+  "report": {
+   "score": 100,
+   "grade": "A+",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "pass",
+     "points": 25,
+     "max": 25,
+     "title": "HSTS set for a year or more",
+     "detail": "Browsers will only use HTTPS for this site.",
+     "fix": null
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "pass",
+     "points": 25,
+     "max": 25,
+     "title": "Strong CSP",
+     "detail": "Scripts are restricted and the common bypasses are closed.",
+     "fix": null
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "Clickjacking protection (CSP frame-ancestors)",
+     "detail": "Other sites can't embed this page in a frame to trick clicks.",
+     "fix": null
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "MIME sniffing disabled",
+     "detail": "Browsers won't guess file types, so an uploaded file can't be run as a script.",
+     "fix": null
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "Referrer-Policy: strict-origin-when-cross-origin",
+     "detail": "Full URLs don't leak to other sites.",
+     "fix": null
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "pass",
+     "points": 5,
+     "max": 5,
+     "title": "Permissions-Policy set",
+     "detail": "Powerful browser features (camera, mic, location) are limited.",
+     "fix": null
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "pass",
+     "points": 5,
+     "max": 5,
+     "title": "Window isolated (COOP same-origin)",
+     "detail": "Pages you open in popups can't reach back into this window.",
+     "fix": null
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "1 cookie(s), all well-flagged",
+     "detail": "Secure, HttpOnly and SameSite are set.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "short_hsts": {
+  "raw": "Strict-Transport-Security: max-age=300\nX-Frame-Options: ALLOW-FROM https://x.com\nReferrer-Policy: no-referrer, unsafe-url\nFeature-Policy: camera 'none'\nCross-Origin-Opener-Policy: same-origin-allow-popups",
+  "https": true,
+  "pairs": [
+   [
+    "Strict-Transport-Security",
+    "max-age=300"
+   ],
+   [
+    "X-Frame-Options",
+    "ALLOW-FROM https://x.com"
+   ],
+   [
+    "Referrer-Policy",
+    "no-referrer, unsafe-url"
+   ],
+   [
+    "Feature-Policy",
+    "camera 'none'"
+   ],
+   [
+    "Cross-Origin-Opener-Policy",
+    "same-origin-allow-popups"
+   ]
+  ],
+  "report": {
+   "score": 29,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "warn",
+     "points": 10,
+     "max": 25,
+     "title": "HSTS max-age is short (300 s)",
+     "detail": "Use max-age of at least 31536000 (1 year).",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "CSP missing",
+     "detail": "A Content-Security-Policy is the main defence against XSS: it limits where scripts can load from.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "warn",
+     "points": 3,
+     "max": 10,
+     "title": "X-Frame-Options ALLOW-FROM is obsolete",
+     "detail": "Modern browsers ignore ALLOW-FROM. Use CSP frame-ancestors instead.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "Referrer-Policy: unsafe-url",
+     "detail": "Full URLs, including any tokens in them, are sent to every site, even over HTTP.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "warn",
+     "points": 2,
+     "max": 5,
+     "title": "Only the old Feature-Policy is set",
+     "detail": "Feature-Policy was renamed. Use Permissions-Policy.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "pass",
+     "points": 4,
+     "max": 5,
+     "title": "COOP same-origin-allow-popups",
+     "detail": "Mostly isolated; popups you open keep a link back (fine for OAuth/payments).",
+     "fix": null
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "hsts_zero": {
+  "raw": "Strict-Transport-Security: max-age=0\nReferrer-Policy: origin\nContent-Security-Policy-Report-Only: default-src 'self'",
+  "https": true,
+  "pairs": [
+   [
+    "Strict-Transport-Security",
+    "max-age=0"
+   ],
+   [
+    "Referrer-Policy",
+    "origin"
+   ],
+   [
+    "Content-Security-Policy-Report-Only",
+    "default-src 'self'"
+   ]
+  ],
+  "report": {
+   "score": 20,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS max-age is 0 or missing (disables HSTS)",
+     "detail": "Use max-age of at least 31536000 (1 year).",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 25,
+     "title": "CSP is report-only",
+     "detail": "The policy is only reported, not enforced, so it doesn't stop injected scripts yet. Once the reports look clean, switch to Content-Security-Policy.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy: origin",
+     "detail": "Allowed, but it can still leak more than needed.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "six_months": {
+  "raw": "Strict-Transport-Security: max-age=15552000\nReferrer-Policy: unsafe-url\nContent-Security-Policy: script-src 'self' 'unsafe-inline' 'sha256-abc'; object-src 'none'",
+  "https": true,
+  "pairs": [
+   [
+    "Strict-Transport-Security",
+    "max-age=15552000"
+   ],
+   [
+    "Referrer-Policy",
+    "unsafe-url"
+   ],
+   [
+    "Content-Security-Policy",
+    "script-src 'self' 'unsafe-inline' 'sha256-abc'; object-src 'none'"
+   ]
+  ],
+  "report": {
+   "score": 53,
+   "grade": "D",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "pass",
+     "points": 20,
+     "max": 25,
+     "title": "HSTS set for 6+ months",
+     "detail": "Browsers will only use HTTPS for this site. Consider includeSubDomains so subdomains are covered too.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "warn",
+     "points": 23,
+     "max": 25,
+     "title": "CSP present but weak",
+     "detail": "Issues: no base-uri, so an injected <base> tag can redirect relative URLs.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "Referrer-Policy: unsafe-url",
+     "detail": "Full URLs, including any tokens in them, are sent to every site, even over HTTP.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "csp_no_script": {
+  "raw": "Content-Security-Policy: img-src 'self'; frame-ancestors 'self'",
+  "https": true,
+  "pairs": [
+   [
+    "Content-Security-Policy",
+    "img-src 'self'; frame-ancestors 'self'"
+   ]
+  ],
+  "report": {
+   "score": 35,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "warn",
+     "points": 10,
+     "max": 25,
+     "title": "CSP present but weak",
+     "detail": "Issues: no script-src or default-src, so scripts aren't restricted; object-src isn't 'none' (plugins/Flash-style embeds); no base-uri, so an injected <base> tag can redirect relative URLs.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "Clickjacking protection (CSP frame-ancestors)",
+     "detail": "Other sites can't embed this page in a frame to trick clicks.",
+     "fix": null
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "cookies_mixed": {
+  "raw": "Set-Cookie: a=1; Secure; HttpOnly; SameSite=Strict\nSet-Cookie: b=2; SameSite=None\nSet-Cookie: c=3; Secure; SameSite=None\nSet-Cookie: =4",
+  "https": true,
+  "pairs": [
+   [
+    "Set-Cookie",
+    "a=1; Secure; HttpOnly; SameSite=Strict"
+   ],
+   [
+    "Set-Cookie",
+    "b=2; SameSite=None"
+   ],
+   [
+    "Set-Cookie",
+    "c=3; Secure; SameSite=None"
+   ],
+   [
+    "Set-Cookie",
+    "=4"
+   ]
+  ],
+  "report": {
+   "score": 9,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "CSP missing",
+     "detail": "A Content-Security-Policy is the main defence against XSS: it limits where scripts can load from.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "fail",
+     "points": 4,
+     "max": 10,
+     "title": "3 of 4 cookie(s) missing flags",
+     "detail": "b: no Secure, no HttpOnly, SameSite=none without Secure; c: no HttpOnly; (unnamed): no Secure, no HttpOnly, no SameSite. Session cookies should be Secure; HttpOnly; SameSite=Lax.",
+     "fix": "name=value; Path=/; Secure; HttpOnly; SameSite=Lax"
+    }
+   ]
+  }
+ },
+ "csp_dup": {
+  "raw": "Content-Security-Policy: script-src 'self'; script-src *; object-src 'none'; base-uri 'none'",
+  "https": true,
+  "pairs": [
+   [
+    "Content-Security-Policy",
+    "script-src 'self'; script-src *; object-src 'none'; base-uri 'none'"
+   ]
+  ],
+  "report": {
+   "score": 40,
+   "grade": "D",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "pass",
+     "points": 25,
+     "max": 25,
+     "title": "Strong CSP",
+     "detail": "Scripts are restricted and the common bypasses are closed.",
+     "fix": null
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    }
+   ]
+  }
+ },
+ "server_noversion": {
+  "raw": "Server: cloudflare\nX-XSS-Protection: 0\nX-Generator: Drupal 9",
+  "https": true,
+  "pairs": [
+   [
+    "Server",
+    "cloudflare"
+   ],
+   [
+    "X-XSS-Protection",
+    "0"
+   ],
+   [
+    "X-Generator",
+    "Drupal 9"
+   ]
+  ],
+  "report": {
+   "score": 10,
+   "grade": "F",
+   "https": true,
+   "checks": [
+    {
+     "id": "hsts",
+     "header": "Strict-Transport-Security",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "HSTS missing",
+     "detail": "Browsers may still try plain HTTP first, which allows SSL-stripping attacks.",
+     "fix": "max-age=31536000; includeSubDomains"
+    },
+    {
+     "id": "csp",
+     "header": "Content-Security-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 25,
+     "title": "CSP missing",
+     "detail": "A Content-Security-Policy is the main defence against XSS: it limits where scripts can load from.",
+     "fix": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    },
+    {
+     "id": "frames",
+     "header": "X-Frame-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "No clickjacking protection",
+     "detail": "Any site can load this page in an invisible frame and trick users into clicking things.",
+     "fix": "SAMEORIGIN"
+    },
+    {
+     "id": "nosniff",
+     "header": "X-Content-Type-Options",
+     "status": "fail",
+     "points": 0,
+     "max": 10,
+     "title": "MIME sniffing allowed",
+     "detail": "Browsers may treat a file as a different type than intended (e.g. an upload as JavaScript).",
+     "fix": "nosniff"
+    },
+    {
+     "id": "referrer",
+     "header": "Referrer-Policy",
+     "status": "warn",
+     "points": 5,
+     "max": 10,
+     "title": "Referrer-Policy not set",
+     "detail": "Browsers now default to a safe policy, but set one explicitly so full URLs (which can contain tokens) never leak to other sites.",
+     "fix": "strict-origin-when-cross-origin"
+    },
+    {
+     "id": "permissions",
+     "header": "Permissions-Policy",
+     "status": "fail",
+     "points": 0,
+     "max": 5,
+     "title": "Permissions-Policy missing",
+     "detail": "Any script on the page (including third-party ones) can ask for camera, mic or location.",
+     "fix": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "id": "coop",
+     "header": "Cross-Origin-Opener-Policy",
+     "status": "warn",
+     "points": 0,
+     "max": 5,
+     "title": "No COOP",
+     "detail": "Cross-origin popups can keep a reference to this window (used in some leak attacks).",
+     "fix": "same-origin"
+    },
+    {
+     "id": "cookies",
+     "header": "Set-Cookie",
+     "status": "pass",
+     "points": 10,
+     "max": 10,
+     "title": "No cookies set on this response",
+     "detail": "Nothing to check.",
+     "fix": null
+    },
+    {
+     "id": "leak-x-generator",
+     "header": "X-Generator",
+     "status": "warn",
+     "points": 0,
+     "max": 0,
+     "title": "X-Generator reveals the stack (Drupal 9)",
+     "detail": "Remove this header; it only helps attackers fingerprint the site.",
+     "fix": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>headercheck: grade your site's security headers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>headercheck</h1>
+  <p class="lead">Paste a site's HTTP response headers to get an <b>A+ to F</b> grade, an explanation of each problem, and the exact config to fix it for nginx, Apache or Express. Everything runs in your browser.</p>
+
+  <details class="how">
+    <summary>How do I get the headers?</summary>
+    <ul>
+      <li><b>Terminal:</b> <code>curl -sI https://yoursite.com</code> and copy the output.</li>
+      <li><b>Browser:</b> DevTools → Network → reload → click the first request → Response Headers → toggle <i>Raw</i> → copy.</li>
+      <li><b>CLI:</b> <code>headercheck yoursite.com</code> fetches and grades the site live (a browser page can't, because of CORS).</li>
+    </ul>
+  </details>
+
+  <textarea id="raw" rows="9" spellcheck="false" placeholder="HTTP/2 200&#10;server: nginx&#10;content-type: text/html&#10;strict-transport-security: max-age=31536000&#10;…" aria-label="Raw response headers"></textarea>
+  <div class="bar">
+    <label class="chk"><input type="checkbox" id="https" checked> Site is served over HTTPS</label>
+    <span class="presets">Try: <button data-p="bare">bare nginx</button><button data-p="php">old PHP app</button><button data-p="good">hardened</button></span>
+  </div>
+
+  <section id="result" hidden>
+    <div class="head">
+      <div id="grade" class="grade"></div>
+      <div><div id="score" class="score"></div><div id="summary" class="muted"></div></div>
+    </div>
+    <div id="checks"></div>
+
+    <h2>Fix it</h2>
+    <p class="muted">Add these to your server config, then re-check. Test CSP carefully: a strict policy can break inline scripts until you move them to files or add nonces.</p>
+    <div class="tabs" id="tabs">
+      <button data-t="nginx" class="on">nginx</button><button data-t="apache">Apache</button><button data-t="express">Express</button><button data-t="raw">raw</button>
+    </div>
+    <div class="code-wrap"><pre id="code"></pre><button id="copy" class="ghost">Copy</button></div>
+  </section>
+
+  <footer>
+    Also by zetatg:
+    <a href="https://zetatg.github.io/certwatch/">certwatch</a> ·
+    <a href="https://zetatg.github.io/lockdown/">lockdown</a> ·
+    <a href="https://zetatg.github.io/rosetta/">rosetta</a>.
+    <a href="https://github.com/zetatg/headercheck">Source</a>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
